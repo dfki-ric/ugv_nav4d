@@ -32,8 +32,6 @@ ExternalProject_Add(planning-sbpl
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=<INSTALL_DIR> ${POLICY_ARGS} -DCMAKE_BUILD_TYPE=RELEASE
 )
 
-# fork: upstream master still requires Qt4 (rock_find_qt4 without OPTIONAL)
-# (https://github.com/rock-planning/planning-sbpl_spline_primitives/pull/11);
 # only the library is needed, its vizkit3d plugin and GUI are not built
 ExternalProject_Add(planning-sbpl_spline_primitives
     PREFIX       planning/sbpl_spline_primitives
@@ -42,15 +40,14 @@ ExternalProject_Add(planning-sbpl_spline_primitives
     SOURCE_DIR   ${CMAKE_CURRENT_BINARY_DIR}/planning/sbpl_spline_primitives/src
     BINARY_DIR   ${CMAKE_CURRENT_BINARY_DIR}/planning/sbpl_spline_primitives/build
     INSTALL_DIR         ${CMAKE_INSTALL_PREFIX}
-    GIT_REPOSITORY      https://github.com/pierrewillenbrockdfki/planning-sbpl_spline_primitives.git
-    GIT_TAG             feature/qt4-qt5
+    GIT_REPOSITORY      https://github.com/rock-planning/planning-sbpl_spline_primitives.git
+    GIT_TAG             master
     CMAKE_CACHE_ARGS    -DENV{PKG_CONFIG_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/lib/pkgconfig/
                         -DENV{CMAKE_PREFIX_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/share/rock/cmake/
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=<INSTALL_DIR> ${POLICY_ARGS} -DROCK_VIZ_ENABLED=OFF -DCMAKE_BUILD_TYPE=RELEASE
 )
 add_dependencies(planning-sbpl_spline_primitives base-cmake base-types )
 
-# branch of https://github.com/dfki-ric/traversability_generator3d/pull/21 until it is merged
 ExternalProject_Add(planning-traversability_generator3d
     PREFIX       planning/traversability_generator3d
     STAMP_DIR    ${CMAKE_CURRENT_BINARY_DIR}/planning/traversability_generator3d/stamp
@@ -59,7 +56,7 @@ ExternalProject_Add(planning-traversability_generator3d
     BINARY_DIR   ${CMAKE_CURRENT_BINARY_DIR}/planning/traversability_generator3d/build
     INSTALL_DIR         ${CMAKE_INSTALL_PREFIX}
     GIT_REPOSITORY      https://github.com/dfki-ric/traversability_generator3d.git
-    GIT_TAG             fix/cgal_dependencies
+    GIT_TAG             main
     CMAKE_CACHE_ARGS    -DENV{PKG_CONFIG_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/lib/pkgconfig/
                         -DENV{CMAKE_PREFIX_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/share/rock/cmake/
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=<INSTALL_DIR>  -DCMAKE_BUILD_TYPE=RELEASE 

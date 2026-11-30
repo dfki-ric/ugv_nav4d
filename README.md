@@ -35,7 +35,8 @@ Follow the steps to perform a standalone build of the library.
 
 ### System Requirements
 ```
-OS: Ubuntu 20.04, Ubuntu 22.04, Ubuntu 24.04
+OS: tested in CI on Ubuntu 22.04, 24.04 and 26.04. Other versions (e.g. Ubuntu 20.04)
+may work, but are not officially supported.
 ```
 See [install_os_dependencies.bash](source_dependencies/install_os_dependencies.bash) for further OS package requirements.
 
