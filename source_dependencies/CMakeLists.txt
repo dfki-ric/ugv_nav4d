@@ -122,7 +122,6 @@ ExternalProject_Add(base-types
 )
 add_dependencies(base-types base-cmake base-logging external-sisl gui-vizkit3d )
 
-# branch of https://github.com/envire/slam-maps/pull/56 until it is merged
 ExternalProject_Add(slam-maps
     PREFIX       slam/maps
     STAMP_DIR    ${CMAKE_CURRENT_BINARY_DIR}/slam/maps/stamp
@@ -131,14 +130,13 @@ ExternalProject_Add(slam-maps
     BINARY_DIR   ${CMAKE_CURRENT_BINARY_DIR}/slam/maps/build
     INSTALL_DIR         ${CMAKE_INSTALL_PREFIX}
     GIT_REPOSITORY      https://github.com/envire/slam-maps.git
-    GIT_TAG             fix/cxx_standard
+    GIT_TAG             master
     CMAKE_CACHE_ARGS    -DENV{PKG_CONFIG_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/lib/pkgconfig/
                         -DENV{CMAKE_PREFIX_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/share/rock/cmake/
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=<INSTALL_DIR>  -DCMAKE_BUILD_TYPE=RELEASE 
 )
 add_dependencies(slam-maps base-cmake base-types base-numeric base-boost_serialization gui-vizkit3d gui-osgviz )
 
-# branch of https://github.com/rock-core/gui-vizkit3d/pull/86 until it is merged
 ExternalProject_Add(gui-vizkit3d
     PREFIX       gui/vizkit3d
     STAMP_DIR    ${CMAKE_CURRENT_BINARY_DIR}/gui/vizkit3d/stamp
@@ -147,7 +145,7 @@ ExternalProject_Add(gui-vizkit3d
     BINARY_DIR   ${CMAKE_CURRENT_BINARY_DIR}/gui/vizkit3d/build
     INSTALL_DIR         ${CMAKE_INSTALL_PREFIX}
     GIT_REPOSITORY      https://github.com/rock-core/gui-vizkit3d.git
-    GIT_TAG             fix/remove_boost_system_and_fix_warnings
+    GIT_TAG             master
     CMAKE_CACHE_ARGS    -DENV{PKG_CONFIG_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/lib/pkgconfig/
                         -DENV{CMAKE_PREFIX_PATH}:STRING=${CMAKE_INSTALL_PREFIX}/share/rock/cmake/
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=<INSTALL_DIR>  -DCMAKE_BUILD_TYPE=RELEASE 
